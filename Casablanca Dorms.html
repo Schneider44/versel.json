@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Casablanca - Student Reviews</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigation Header */
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+            position: relative;
+        }
+
+        .nav-social {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .social-icon {
+            color: #1e3a8a;
+            font-size: 1.8rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-icon:hover {
+            color: #dc2626;
+        }
+
+        .nav-logo {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: 1px;
+        }
+
+        .nav-logo span {
+            background: linear-gradient(135deg, #1e3a8a 0%, #dc2626 50%, #3b82f6 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease-in-out infinite;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .nav-logo span::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #1e3a8a, #dc2626, #3b82f6);
+            border-radius: 8px;
+            z-index: -1;
+            opacity: 0.1;
+            filter: blur(4px);
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #374151;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #1e3a8a;
+        }
+
+        .nav-btn {
+            background: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #b91c1c;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #1e3a8a;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 768px) {
+            .nav-social {
+                display: none;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* Header Section */
+        .header {
+            position: relative;
+            height: 400px;
+            margin-top: 70px; /* Account for fixed navbar */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4));
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Multiple Background Images */
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                url('ainsbaa.png'),
+                url('BAM-casablanca.png'),
+                url('cfc.png'),
+                url('bourgone-casablanca.png'),
+                url('residence-etude casa.png');
+            background-size: 
+                25% 100%,
+                25% 100%,
+                25% 100%,
+                25% 100%,
+                25% 100%;
+            background-position: 
+                0% 0%,
+                25% 0%,
+                50% 0%,
+                75% 0%,
+                100% 0%;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+        }
+
+        .header-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .location-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+
+        .content-header {
+            margin-bottom: 30px;
+        }
+
+        .content-header h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .content-header h2 .highlight {
+            color: #007bff;
+        }
+
+        .content-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* Search and Filters */
+        .search-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .filter-select {
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        /* Dorm List */
+        .dorm-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .dorm-entry {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .dorm-entry:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .dorm-thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 20px;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+        }
+
+        .dorm-info {
+            flex: 1;
+        }
+
+        .dorm-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .dorm-location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .dorm-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.1rem;
+        }
+
+        .review-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .review-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .review-btn:hover {
+            background: #0056b3;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .qa-block {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+
+        .qa-question {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .qa-answer {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .see-more {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .see-more:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .main-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .search-filters {
+                flex-direction: column;
+            }
+
+            .dorm-entry {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .dorm-thumbnail {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .dorm-rating {
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-social">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="nav-logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <span>RoastMyDorm</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn">Sign In</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="location-badge">
+            <i class="fas fa-map-marker-alt"></i> Casablanca, Morocco
+        </div>
+        <div class="header-content">
+            <h1>Casablanca Dorms</h1>
+            <p>Student Housing Reviews & Information</p>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Main Content Layout -->
+        <div class="main-layout">
+            <!-- Left Column - Main Content -->
+            <div class="main-content">
+                <div class="content-header">
+                    <h2>Browse <span class="highlight">436</span> Student Reviews</h2>
+                    <p>Click on a dorm below to write a review</p>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="search-filters">
+                    <input type="text" class="search-input" placeholder="Search for your dorm...">
+                    <select class="filter-select">
+                        <option>Sort by: Number of Reviews</option>
+                        <option>Sort by: Rating</option>
+                        <option>Sort by: Name</option>
+                        <option>Sort by: Location</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Filter: All Dorms</option>
+                        <option>Filter: Single Rooms</option>
+                        <option>Filter: Shared Rooms</option>
+                        <option>Filter: Studios</option>
+                    </select>
+                </div>
+
+                <!-- Dorm List -->
+                <div class="dorm-list">
+                    <!-- Dorm Entry 1 -->
+                    <div class="dorm-entry">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect fill='%23e3f2fd' width='80' height='80'/><rect fill='%23bbdefb' x='10' y='20' width='60' height='40'/><rect fill='%2390caf9' x='20' y='30' width='15' height='20'/><rect fill='%2390caf9' x='45' y='30' width='15' height='20'/></svg>" alt="Warren Towers" class="dorm-thumbnail">
+                        <div class="dorm-info">
+                            <div class="dorm-name">Studio</div>
+                            <div class="dorm-location">Modern Studio Near Hassan II University</div>
+                            <div class="dorm-rating">
+                                <div class="stars">★★★★☆</div>
+                                <div class="review-count">91 reviews</div>
+                            </div>
+                        </div>
+                        <button class="review-btn">Leave a review</button>
+                    </div>
+
+                    <!-- Dorm Entry 2 -->
+                    <div class="dorm-entry">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect fill='%23e8f5e8' width='80' height='80'/><rect fill='%23c8e6c9' x='10' y='20' width='60' height='40'/><rect fill='%23a5d6a7' x='20' y='30' width='15' height='20'/><rect fill='%23a5d6a7' x='45' y='30' width='15' height='20'/></svg>" alt="Stuvi 2" class="dorm-thumbnail">
+                        <div class="dorm-info">
+                            <div class="dorm-name">Shared Apartment</div>
+                            <div class="dorm-location">Maarif, Casablanca</div>
+                            <div class="dorm-rating">
+                                <div class="stars">★★★★★</div>
+                                <div class="review-count">156 reviews</div>
+                            </div>
+                        </div>
+                        <button class="review-btn">Leave a review</button>
+                    </div>
+
+                    <!-- Dorm Entry 3 -->
+                    <div class="dorm-entry">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect fill='%23fff3e0' width='80' height='80'/><rect fill='%23ffe0b2' x='10' y='20' width='60' height='40'/><rect fill='%23ffcc02' x='20' y='30' width='15' height='20'/><rect fill='%23ffcc02' x='45' y='30' width='15' height='20'/></svg>" alt="Danielson Hall" class="dorm-thumbnail">
+                        <div class="dorm-info">
+                            <div class="dorm-name">Single Room in Student House</div>
+                            <div class="dorm-location">Hay Riad, Casablanca</div>
+                            <div class="dorm-rating">
+                                <div class="stars">★★★☆☆</div>
+                                <div class="review-count">67 reviews</div>
+                            </div>
+                        </div>
+                        <button class="review-btn">Leave a review</button>
+                    </div>
+
+                    <!-- Dorm Entry 4 -->
+                    <div class="dorm-entry">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect fill='%23f3e5f5' width='80' height='80'/><rect fill='%23e1bee7' x='10' y='20' width='60' height='40'/><rect fill='%23ce93d8' x='20' y='30' width='15' height='20'/><rect fill='%23ce93d8' x='45' y='30' width='15' height='20'/></svg>" alt="Fenway Campus" class="dorm-thumbnail">
+                        <div class="dorm-info">
+                            <div class="dorm-name">Luxury Studio with AC</div>
+                            <div class="dorm-location">Ain Diab, Casablanca</div>
+                            <div class="dorm-rating">
+                                <div class="stars">★★★★☆</div>
+                                <div class="review-count">89 reviews</div>
+                            </div>
+                        </div>
+                        <button class="review-btn">Leave a review</button>
+                    </div>
+
+                    <!-- Dorm Entry 5 -->
+                    <div class="dorm-entry">
+                        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect fill='%23e0f2f1' width='80' height='80'/><rect fill='%23b2dfdb' x='10' y='20' width='60' height='40'/><rect fill='%2380cbc4' x='20' y='30' width='15' height='20'/><rect fill='%2380cbc4' x='45' y='30' width='15' height='20'/></svg>" alt="Myles Standish" class="dorm-thumbnail">
+                        <div class="dorm-info">
+                            <div class="dorm-name">Cozy Room Near University</div>
+                            <div class="dorm-location">Ain Sebaa, Casablanca</div>
+                            <div class="dorm-rating">
+                                <div class="stars">★★★☆☆</div>
+                                <div class="review-count">43 reviews</div>
+                            </div>
+                        </div>
+                        <button class="review-btn">Leave a review</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column - Sidebar -->
+            <div class="sidebar">
+                <h3>Housing Forum</h3>
+                
+                <div class="qa-block">
+                    <div class="qa-question">Best dorms at Bayt Al Maârifa?</div>
+                    <div class="qa-answer">
+                        "Stuvi 2 and Fenway are definitely the best options. Stuvi 2 has amazing amenities and the location is perfect for getting to classes. The rooms are spacious and the common areas are well-maintained."
+                    </div>
+                    <a href="#" class="see-more">See more answers</a>
+                </div>
+
+                <div class="qa-block">
+                    <div class="qa-question">Worst dorms at Bayt Al Maârifa?</div>
+                    <div class="qa-answer">
+                        "Warren and Danielson can be pretty rough. Warren is super old and the rooms are tiny. Danielson has heating issues in the winter and the bathrooms are always crowded."
+                    </div>
+                    <a href="#" class="see-more">See more answers</a>
+                </div>
+
+                <div class="qa-block">
+                    <div class="qa-question">What's the social scene like?</div>
+                    <div class="qa-answer">
+                        "The social life really depends on which dorm you're in. Stuvi 2 has the best community feel with lots of events. Warren is more quiet and study-focused."
+                    </div>
+                    <a href="#" class="see-more">See more answers</a>
+                </div>
+
+                <div class="qa-block">
+                    <div class="qa-question">How's the food situation?</div>
+                    <div class="qa-answer">
+                        "Most dorms have decent dining halls nearby. Stuvi 2 has the best food options with multiple restaurants. Warren's dining hall is okay but gets crowded during peak hours."
+                    </div>
+                    <a href="#" class="see-more">See more answers</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Search functionality
+            const searchInput = document.querySelector('.search-input');
+            const dormEntries = document.querySelectorAll('.dorm-entry');
+
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                dormEntries.forEach(entry => {
+                    const dormName = entry.querySelector('.dorm-name').textContent.toLowerCase();
+                    const dormLocation = entry.querySelector('.dorm-location').textContent.toLowerCase();
+                    
+                    if (dormName.includes(searchTerm) || dormLocation.includes(searchTerm)) {
+                        entry.style.display = 'flex';
+                    } else {
+                        entry.style.display = 'none';
+                    }
+                });
+            });
+
+            // Review button functionality
+            const reviewButtons = document.querySelectorAll('.review-btn');
+            reviewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const dormName = this.closest('.dorm-entry').querySelector('.dorm-name').textContent;
+                    const cityName = 'Casablanca';
+                    window.location.href = `review-form.html?dorm=${encodeURIComponent(dormName)}&city=${encodeURIComponent(cityName)}`;
+                });
+            });
+
+            // Sort functionality
+            const sortSelect = document.querySelector('.filter-select');
+            sortSelect.addEventListener('change', function() {
+                const sortBy = this.value;
+                const dormList = document.querySelector('.dorm-list');
+                const entries = Array.from(dormEntries);
+
+                entries.sort((a, b) => {
+                    switch(sortBy) {
+                        case 'Sort by: Rating':
+                            const ratingA = a.querySelector('.stars').textContent.length;
+                            const ratingB = b.querySelector('.stars').textContent.length;
+                            return ratingB - ratingA;
+                        case 'Sort by: Name':
+                            const nameA = a.querySelector('.dorm-name').textContent;
+                            const nameB = b.querySelector('.dorm-name').textContent;
+                            return nameA.localeCompare(nameB);
+                        case 'Sort by: Location':
+                            const locationA = a.querySelector('.dorm-location').textContent;
+                            const locationB = b.querySelector('.dorm-location').textContent;
+                            return locationA.localeCompare(locationB);
+                        default: // Number of Reviews
+                            const reviewsA = parseInt(a.querySelector('.review-count').textContent);
+                            const reviewsB = parseInt(b.querySelector('.review-count').textContent);
+                            return reviewsB - reviewsA;
+                    }
+                });
+
+                // Re-append sorted entries
+                entries.forEach(entry => dormList.appendChild(entry));
+            });
+
+            // Add loading animation to buttons
+            reviewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const originalText = this.textContent;
+                    this.innerHTML = '<span class="loading"></span> Loading...';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.disabled = false;
+                    }, 2000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

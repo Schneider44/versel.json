@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casablanca Dorms - RoastMyDorm</title>
+    <meta name="description" content="Find student housing in Casablanca. Browse dorms, view details, and contact landlords directly.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="roastmydorm_logo-removebg-preview.png"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .city-dorms-container {
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+        
+        .city-header {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .city-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="%23ffffff" opacity="0.15"/><circle cx="10" cy="60" r="0.5" fill="%23ffffff" opacity="0.15"/><circle cx="90" cy="40" r="0.5" fill="%23ffffff" opacity="0.15"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .city-header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .city-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .city-subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .city-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .dorms-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+        
+        .dorms-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+        
+        .back-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        
+        .back-button:hover {
+            color: #1f2937;
+        }
+        
+        .dorms-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        
+        .dorms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .dorm-card {
+            background: white;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
+        }
+        
+        .dorm-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        /* Image Lightbox Styles */
+        .dorm-image {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dorm-image:hover {
+            transform: scale(1.02);
+            transition: transform 0.3s ease;
+        }
+        
+        .dorm-image::after {
+            content: '🔍';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 8px;
+            border-radius: 50%;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .dorm-image:hover::after {
+            opacity: 1;
+        }
+        
+        .image-lightbox {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+        }
+        
+        .lightbox-content {
+            position: relative;
+            margin: auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 800px;
+            top: 50%;
+            transform: translateY(-50%);
+            text-align: center;
+        }
+        
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 70vh;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10001;
+            transition: color 0.3s ease;
+        }
+        
+        .lightbox-close:hover {
+            color: #ef4444;
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        
+        .lightbox-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .lightbox-prev {
+            left: 30px;
+        }
+        
+        .lightbox-next {
+            right: 30px;
+        }
+        
+        .lightbox-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .dorm-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .dorm-price {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .dorm-content {
+            padding: 1.5rem;
+        }
+        
+        .dorm-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+        
+        .dorm-location {
+            color: #6b7280;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .dorm-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .amenity-tag {
+            background: #f3f4f6;
+            color: #374151;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+        
+        .dorm-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stars {
+            color: #fbbf24;
+        }
+        
+        .rating-text {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        
+        .view-details-btn {
+            width: 100%;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .view-details-btn:hover {
+            background: #1d4ed8;
+        }
+        
+        .no-dorms {
+            text-align: center;
+            padding: 3rem;
+            color: #6b7280;
+        }
+        
+        .no-dorms i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        @media (max-width: 768px) {
+            .city-title {
+                font-size: 2rem;
+            }
+            
+            .city-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .dorms-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dorms-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-social">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="nav-logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <span>RoastMyDorm</span>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn">Sign In</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="city-dorms-container">
+        <!-- City Header -->
+        <div class="city-header">
+            <div class="city-header-content">
+                <h1 class="city-title">Casablanca</h1>
+                <p class="city-subtitle">Morocco's economic capital with modern universities and vibrant student life</p>
+                <div class="city-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">45</span>
+                        <span class="stat-label">Dorms Available</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.3</span>
+                        <span class="stat-label">Average Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2,500</span>
+                        <span class="stat-label">Avg Price (MAD)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dorms Content -->
+        <div class="dorms-content">
+            <div class="dorms-header">
+                <a href="index.html" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Cities
+                </a>
+                <h2 class="dorms-title">Available Dorms in Casablanca</h2>
+            </div>
+            
+            <div id="dorms-grid" class="dorms-grid">
+                <!-- Dorms will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div id="imageLightbox" class="image-lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightboxImage" class="lightbox-image" src="" alt="">
+            <div class="lightbox-counter">
+                <span id="lightboxCounter">1 / 1</span>
+            </div>
+        </div>
+        <div class="lightbox-nav lightbox-prev" onclick="changeLightboxImage(-1)">&#10094;</div>
+        <div class="lightbox-nav lightbox-next" onclick="changeLightboxImage(1)">&#10095;</div>
+    </div>
+
+    <script>
+        // Casablanca dorm data
+        const casablancaDorms = [
+            {
+                id: 1,
+                title: "Modern Studio Near Hassan II University",
+                location: "Ain Diab, Casablanca",
+                price: "2,800 MAD",
+                amenities: ["Wi-Fi", "Kitchen", "Laundry", "Security"],
+                rating: 4.5,
+                reviews: 23,
+                image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400"
+            },
+            {
+                id: 2,
+                title: "Shared Apartment - 2 Bedrooms",
+                location: "Maarif, Casablanca",
+                price: "2,200 MAD",
+                amenities: ["Wi-Fi", "Kitchen", "Laundry"],
+                rating: 4.2,
+                reviews: 18,
+                image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400"
+            },
+            {
+                id: 3,
+                title: "Single Room in Student House",
+                location: "Hay Riad, Casablanca",
+                price: "1,800 MAD",
+                amenities: ["Wi-Fi", "Security"],
+                rating: 4.0,
+                reviews: 15,
+                image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400"
+            },
+            {
+                id: 4,
+                title: "Luxury Studio with AC",
+                location: "Anfa, Casablanca",
+                price: "3,200 MAD",
+                amenities: ["Wi-Fi", "Kitchen", "Laundry", "Security", "AC", "Parking"],
+                rating: 4.8,
+                reviews: 31,
+                image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400"
+            },
+            {
+                id: 5,
+                title: "Cozy Room Near University",
+                location: "Ain Sebaa, Casablanca",
+                price: "1,500 MAD",
+                amenities: ["Wi-Fi", "Security"],
+                rating: 3.9,
+                reviews: 12,
+                image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400"
+            },
+            {
+                id: 6,
+                title: "Shared Studio - 2 People",
+                location: "Bourgone, Casablanca",
+                price: "2,000 MAD",
+                amenities: ["Wi-Fi", "Kitchen", "Laundry"],
+                rating: 4.1,
+                reviews: 20,
+                image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400"
+            }
+        ];
+
+        // Load dorms when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDorms();
+        });
+
+        function loadDorms() {
+            const dormsGrid = document.getElementById('dorms-grid');
+            dormsGrid.innerHTML = '';
+
+            casablancaDorms.forEach(dorm => {
+                const dormCard = document.createElement('div');
+                dormCard.className = 'dorm-card';
+                dormCard.innerHTML = `
+                    <div class="dorm-image" style="background-image: url('${dorm.image}')" onclick="openLightbox('${dorm.image}', ${dorm.id})">
+                        <div class="dorm-price">${dorm.price}/month</div>
+                    </div>
+                    <div class="dorm-content">
+                        <h3 class="dorm-title">${dorm.title}</h3>
+                        <div class="dorm-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            ${dorm.location}
+                        </div>
+                        <div class="dorm-amenities">
+                            ${dorm.amenities.map(amenity => `<span class="amenity-tag">${amenity}</span>`).join('')}
+                        </div>
+                        <div class="dorm-rating">
+                            <div class="stars">
+                                ${'★'.repeat(Math.floor(dorm.rating))}${'☆'.repeat(5 - Math.floor(dorm.rating))}
+                            </div>
+                            <span class="rating-text">${dorm.rating} (${dorm.reviews} reviews)</span>
+                        </div>
+                        <button class="view-details-btn" onclick="viewDormDetails(${dorm.id})">
+                            View Details
+                        </button>
+                    </div>
+                `;
+                dormsGrid.appendChild(dormCard);
+            });
+        }
+
+        // Make viewDormDetails globally available
+        window.viewDormDetails = function(dormId) {
+            // Redirect to specific dorm detail pages based on ID
+            switch(dormId) {
+                case 1:
+                    // Modern Studio Near Hassan II University
+                    window.location.href = 'modern-studio-hassan-ii.html';
+                    break;
+                case 2:
+                    // Shared Apartment - 2 Bedrooms
+                    window.location.href = 'shared-apartment-maarif.html';
+                    break;
+                case 3:
+                    // Single Room in Student House
+                    window.location.href = 'single-room-hay-riad.html';
+                    break;
+                case 4:
+                    // Luxury Studio with AC
+                    window.location.href = 'luxury-studio-anfa.html';
+                    break;
+                case 5:
+                    // Cozy Room Near University
+                    window.location.href = 'cozy-room-ain-sebaa.html';
+                    break;
+                case 6:
+                    // Shared Studio - 2 People
+                    window.location.href = 'shared-studio-bourgone.html';
+                    break;
+                default:
+                    alert(`Viewing details for dorm ${dormId}. This would open a detailed dorm page with photos, amenities, landlord contact, and payment options.`);
+            }
+        };
+
+        // Image Lightbox functionality
+        let currentLightboxImages = [];
+        let currentLightboxIndex = 0;
+
+        function openLightbox(imageSrc, dormId) {
+            // Get all images for this dorm
+            const dorm = casablancaDorms.find(d => d.id === dormId);
+            if (dorm) {
+                currentLightboxImages = [
+                    dorm.image,
+                    'cover.png',
+                    'cover 2.png', 
+                    'cover 3.png',
+                    'dormart.png'
+                ];
+                currentLightboxIndex = currentLightboxImages.indexOf(imageSrc);
+                if (currentLightboxIndex === -1) currentLightboxIndex = 0;
+            } else {
+                currentLightboxImages = [imageSrc];
+                currentLightboxIndex = 0;
+            }
+
+            const lightbox = document.getElementById('imageLightbox');
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxCounter = document.getElementById('lightboxCounter');
+
+            lightboxImage.src = currentLightboxImages[currentLightboxIndex];
+            lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${currentLightboxImages.length}`;
+            lightbox.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+
+            // Show/hide navigation arrows
+            const prevBtn = document.querySelector('.lightbox-prev');
+            const nextBtn = document.querySelector('.lightbox-next');
+            
+            if (currentLightboxImages.length > 1) {
+                prevBtn.style.display = 'block';
+                nextBtn.style.display = 'block';
+            } else {
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+            }
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('imageLightbox');
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeLightboxImage(direction) {
+            if (currentLightboxImages.length <= 1) return;
+
+            currentLightboxIndex += direction;
+            
+            if (currentLightboxIndex >= currentLightboxImages.length) {
+                currentLightboxIndex = 0;
+            } else if (currentLightboxIndex < 0) {
+                currentLightboxIndex = currentLightboxImages.length - 1;
+            }
+
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxCounter = document.getElementById('lightboxCounter');
+            
+            lightboxImage.src = currentLightboxImages[currentLightboxIndex];
+            lightboxCounter.textContent = `${currentLightboxIndex + 1} / ${currentLightboxImages.length}`;
+        }
+
+        // Close lightbox when clicking outside the image
+        document.getElementById('imageLightbox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLightbox();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            const lightbox = document.getElementById('imageLightbox');
+            if (lightbox.style.display === 'block') {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                } else if (e.key === 'ArrowLeft') {
+                    changeLightboxImage(-1);
+                } else if (e.key === 'ArrowRight') {
+                    changeLightboxImage(1);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
